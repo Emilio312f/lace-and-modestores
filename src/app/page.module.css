@@ -1,0 +1,98 @@
+.main {
+  padding-top: 85px; /* Space for fixed navbar */
+  min-height: 100vh;
+}
+
+.hero {
+  padding: 6rem 0 3rem;
+  text-align: center;
+  position: relative;
+  background-color: transparent;
+}
+
+.title {
+  font-size: 3.5rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: #5A524D;
+  max-width: 550px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Privacy Banner */
+.privacyBanner {
+  background: transparent;
+  padding: 1.5rem 0;
+  margin: 0 20px;
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.bannerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.bannerIcon {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+}
+
+.bannerText {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.bannerText h3 {
+  font-size: 1.1rem;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.bannerText span {
+  color: var(--card-border);
+}
+
+.bannerText p {
+  font-size: 0.95rem;
+  color: #7A726A;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .bannerText {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .bannerText span {
+    display: none;
+  }
+}
+
+.catalogSection {
+  padding: 6rem 0 8rem;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  text-align: center;
+  color: var(--primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
