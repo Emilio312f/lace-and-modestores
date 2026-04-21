@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { promises as fs } from 'fs';
-import path from 'path';
+import { put } from '@vercel/blob';
 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -20,7 +19,6 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     const data = await request.json();
     const { name, description, price, category, imagesBase64, existingImages } = data;
 
-    // existingImages are URLs of images from the previous state that were NOT deleted.
     let imageUrls: string[] = Array.isArray(existingImages) ? [...existingImages] : [];
 
     if (imagesBase64 && Array.isArray(imagesBase64)) {
@@ -33,18 +31,14 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
             const base64Data = matches[2];
             const buffer = Buffer.from(base64Data, 'base64');
             
-            const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
-            try {
-              await fs.access(uploadsDir);
-            } catch {
-              await fs.mkdir(uploadsDir, { recursive: true });
-            }
-
             const fileName = `product-${Date.now()}-${Math.random().toString(36).substr(2, 5)}.${ext}`;
-            const filePath = path.join(uploadsDir, fileName);
             
-            await fs.writeFile(filePath, buffer);
-            imageUrls.push(`/uploads/${fileName}`);
+            // Subir a Vercel Blob en la nube
+            const blob = await put(fileName, buffer, {
+              access: 'public',
+            });
+            
+            imageUrls.push(blob.url);
           }
         }
       }

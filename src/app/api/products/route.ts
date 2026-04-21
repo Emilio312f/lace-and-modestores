@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { promises as fs } from 'fs';
-import path from 'path';
+import { put } from '@vercel/blob';
 
 export async function GET() {
   try {
@@ -22,7 +21,6 @@ export async function POST(request: Request) {
 
     let imageUrls: string[] = [];
 
-    // Process multiple images
     if (imagesBase64 && Array.isArray(imagesBase64)) {
       for (const base64 of imagesBase64) {
         if (base64.startsWith('data:image')) {
@@ -33,21 +31,16 @@ export async function POST(request: Request) {
             const base64Data = matches[2];
             const buffer = Buffer.from(base64Data, 'base64');
             
-            const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
-            try {
-              await fs.access(uploadsDir);
-            } catch {
-              await fs.mkdir(uploadsDir, { recursive: true });
-            }
-
             const fileName = `product-${Date.now()}-${Math.random().toString(36).substr(2, 5)}.${ext}`;
-            const filePath = path.join(uploadsDir, fileName);
             
-            await fs.writeFile(filePath, buffer);
-            imageUrls.push(`/uploads/${fileName}`);
+            // Subir a Vercel Blob en la nube
+            const blob = await put(fileName, buffer, {
+              access: 'public',
+            });
+            
+            imageUrls.push(blob.url);
           }
         } else {
-          // If it's a direct URL instead of base64
           imageUrls.push(base64);
         }
       }
